@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dw-navy: #142d4e;
+  --dw-navy-secondary: #203f61;
+  --dw-teal: #13a89e;
+  --dw-teal-dark: #087f78;
+  --dw-mint-soft: #e7f7f4;
+  --dw-bg: #f5f8fa;
+  --dw-card: #ffffff;
+  --dw-text: #182b3a;
+  --dw-text-secondary: #718096;
+  --dw-border: #e5edf1;
+  --dw-violet: #8067d8;
+  --dw-success: #239b70;
+  --dw-warning: #e6a23c;
+  --dw-danger: #d9535d;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--dw-text);
+    background-color: var(--dw-bg);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.dw-card {
+  background-color: #ffffff;
+  border: 1px solid #e5edf1;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(20, 45, 78, 0.04), 0 6px 18px rgba(20, 45, 78, 0.04);
+}
+
+.dw-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dw-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dw-scrollbar::-webkit-scrollbar-thumb {
+  background: #d2dfe7;
+  border-radius: 9999px;
+}
+
+.dw-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #b5c7d3;
+}
+
+@keyframes dw-scan-sweep {
+  0% {
+    top: 8%;
+    opacity: 0.3;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 90%;
+    opacity: 0.3;
+  }
+}
+
+.animate-scan-line {
+  animation: dw-scan-sweep 2.2s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-scan-line {
+    animation: none;
+    top: 50%;
+  }
+}
